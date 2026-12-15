@@ -1,0 +1,13 @@
+FROM golang:1.27 AS build 
+WORKDIR /src 
+COPY go.mod ./ 
+COPY *.go ./ 
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/app . 
+
+FROM gcr.io/distroless/static-debian12:nonroot 
+COPY --from=build /out/app /app 
+USER nonroot:nonroot
+EXPOSE 8080 
+ENTRYPOINT ["/app"] 
+
+#ตัวอย่างที่ดีไม่ run root และ size แค่ 350MB

@@ -1,0 +1,9 @@
+FROM golang:1.27 
+WORKDIR /app 
+COPY . . 
+RUN go build -o server . 
+EXPOSE 8080 
+CMD ["./server"] 
+
+##วิธีสร้าง image ที่ไม่ดี ให้ root รัน
+##DISK USAGE 1.45GB มีขนาดใหญ่
