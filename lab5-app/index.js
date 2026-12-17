@@ -3,12 +3,12 @@ const app = express();
 const port = 3000;
 
 // [ช่องโหว่ SAST/Code Smell]
-var secretKey = 'my-insecure-key'; 
+var secretKey = process.env.APP_SECRET; 
 
 // [ช่องโหว่ Security (Insecure Function)]
-app.get('/unsafe-api', (req, res) => {
+app.get('/safe-api', (req, res) => {
   const user_input = req.query.data;
-  eval(user_input); // <-- SonarQube จะตรวจจับ
+  //eval(user_input); // <-- SonarQube จะตรวจจับ
   res.send(`Data received: ${user_input}`);
 });
 
