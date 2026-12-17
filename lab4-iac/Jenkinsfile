@@ -9,7 +9,7 @@ pipeline {
     TF_IN_AUTOMATION = 'true'
   }
   options{
-    timeout{time:30,unit:''}
+    timeout{time:30,unit:'MINUTES'}
     disableConcurrentBuilds()
   }
   stages {
